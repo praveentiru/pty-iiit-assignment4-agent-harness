@@ -1,0 +1,16 @@
+airport_code,icao_code,airport_name,city,state,latitude,longitude,timezone
+DEL,VIDP,Indira Gandhi International Airport,Delhi,Delhi,28.5562,77.1,Asia/Kolkata
+BOM,VABB,Chhatrapati Shivaji Maharaj International Airport,Mumbai,Maharashtra,19.0896,72.8656,Asia/Kolkata
+BLR,VOBL,Kempegowda International Airport,Bengaluru,Karnataka,13.1986,77.7066,Asia/Kolkata
+MAA,VOMM,Chennai International Airport,Chennai,Tamil Nadu,12.9941,80.1709,Asia/Kolkata
+HYD,VOHS,Rajiv Gandhi International Airport,Hyderabad,Telangana,17.2403,78.4294,Asia/Kolkata
+CCU,VECC,Netaji Subhas Chandra Bose International Airport,Kolkata,West Bengal,22.6547,88.4467,Asia/Kolkata
+AMD,VAAH,Sardar Vallabhbhai Patel International Airport,Ahmedabad,Gujarat,23.0772,72.6347,Asia/Kolkata
+PNQ,VAPO,Pune Airport,Pune,Maharashtra,18.5822,73.9197,Asia/Kolkata
+GOI,VOGO,Goa International Airport (Dabolim),Goa,Goa,15.3808,73.8314,Asia/Kolkata
+COK,VOCI,Cochin International Airport,Kochi,Kerala,10.152,76.4019,Asia/Kolkata
+JAI,VIJP,Jaipur International Airport,Jaipur,Rajasthan,26.8242,75.8122,Asia/Kolkata
+LKO,VILK,Chaudhary Charan Singh International Airport,Lucknow,Uttar Pradesh,26.7606,80.8893,Asia/Kolkata
+GAU,VEGT,Lokpriya Gopinath Bordoloi International Airport,Guwahati,Assam,26.1061,91.5859,Asia/Kolkata
+TRV,VOTV,Trivandrum International Airport,Thiruvananthapuram,Kerala,8.4821,76.9201,Asia/Kolkata
+IXC,VICG,Chandigarh International Airport,Chandigarh,Chandigarh,30.6735,76.7885,Asia/Kolkata

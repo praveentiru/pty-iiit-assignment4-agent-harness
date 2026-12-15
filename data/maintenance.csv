@@ -1,0 +1,25 @@
+maintenance_id,aircraft_id,issue_description,category,severity,status,reported_date,reported_at_airport_code,target_close_date,closed_date
+MX-0001,VT-SBA,Right cabin reading light inoperative (row 14),Cabin,Minor,Deferred,2026-12-08,DEL,2026-12-22,
+MX-0002,VT-SBA,Cabin PA amplifier intermittent noise,Cabin,Minor,Closed,2026-11-02,BOM,2026-11-09,2026-11-06
+MX-0003,VT-SBB,Nose wheel tyre worn to limits,Landing Gear,Minor,Closed,2026-11-20,DEL,2026-11-22,2026-11-21
+MX-0004,VT-SBC,Aft lavatory flush motor intermittent,Cabin,Minor,Open,2026-12-11,BLR,2026-12-18,
+MX-0005,VT-SBC,Left wingtip navigation light lens crack,Lighting,Minor,Deferred,2026-12-03,DEL,2026-12-30,
+MX-0006,VT-SBD,Galley 1 coffee maker power fault,Cabin,Minor,Closed,2026-10-25,MAA,2026-10-30,2026-10-28
+MX-0007,VT-SBE,Captain-side weather radar display flicker,Avionics,Major,Deferred,2026-12-09,HYD,2026-12-20,
+MX-0008,VT-SBE,Engine 1 bleed air duct clamp replaced,Engines,Major,Closed,2026-11-15,BOM,2026-11-18,2026-11-17
+MX-0009,VT-SBF,Galley 2 oven overheating,Cabin,Minor,Open,2026-12-12,CCU,2026-12-17,
+MX-0010,VT-SBG,IFE system reboot loop (zones C and D),Cabin,Minor,Open,2026-12-13,BOM,2026-12-19,
+MX-0011,VT-SBG,APU bleed valve slow to respond,Pneumatics,Major,Deferred,2026-12-05,DEL,2026-12-21,
+MX-0012,VT-SBH,Passenger door seal leak,Airframe,Minor,Closed,2026-11-27,IXC,2026-12-01,2026-11-29
+MX-0013,VT-SBI,Propeller de-ice boot wear on engine 2,Propeller,Minor,Open,2026-12-10,BLR,2026-12-18,
+MX-0014,VT-SBI,Landing light failure (right),Lighting,Minor,Closed,2026-11-12,COK,2026-11-14,2026-11-13
+MX-0015,VT-SBJ,Main gear (left) brake wear indicator at limit,Landing Gear,Major,Open,2026-12-14,AMD,2026-12-16,
+MX-0016,VT-SBJ,First officer cockpit window heat fault,Avionics,Major,Closed,2026-11-08,DEL,2026-11-12,2026-11-10
+MX-0017,VT-SBK,Lavatory smoke detector fault,Cabin,Major,Closed,2026-11-30,PNQ,2026-12-02,2026-12-01
+MX-0018,VT-SBL,Cargo door seal wear,Airframe,Minor,Deferred,2026-12-06,DEL,2026-12-28,
+MX-0019,VT-SBM,Engine 1 oil pressure fluctuation - borescope inspection,Engines,Critical,In Progress,2026-12-12,HYD,2026-12-19,
+MX-0020,VT-SBM,Hydraulic leak - green system actuator,Hydraulics,Major,In Progress,2026-12-13,HYD,2026-12-18,
+MX-0021,VT-SBM,Cabin pressure controller replaced,Pneumatics,Major,Closed,2026-10-30,HYD,2026-11-03,2026-11-02
+MX-0022,VT-SBN,Windshield outer ply crack - captain side,Airframe,Critical,In Progress,2026-12-10,COK,2026-12-20,
+MX-0023,VT-SBN,Nose landing gear steering fault,Landing Gear,Major,Open,2026-12-11,COK,2026-12-21,
+MX-0024,VT-SBN,Weather radar antenna drive replaced,Avionics,Major,Closed,2026-11-18,BLR,2026-11-22,2026-11-21

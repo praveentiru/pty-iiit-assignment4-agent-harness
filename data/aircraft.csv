@@ -1,0 +1,15 @@
+aircraft_id,model,manufacturer,seating_capacity,hours_since_last_maintenance,last_maintenance_date,open_maintenance_issues,status,home_base_airport_code
+VT-SBA,A320neo,Airbus,186,312,2026-11-06,1,Active,DEL
+VT-SBB,A320neo,Airbus,186,148,2026-11-27,0,Active,BOM
+VT-SBC,A321neo,Airbus,222,421,2026-10-23,2,Active,BLR
+VT-SBD,A320neo,Airbus,186,96,2026-12-03,0,Active,MAA
+VT-SBE,737-800,Boeing,189,505,2026-10-13,1,Active,HYD
+VT-SBF,737-800,Boeing,189,233,2026-11-16,1,Active,CCU
+VT-SBG,787-8,Boeing,256,378,2026-10-29,2,Active,DEL
+VT-SBH,ATR 72-600,ATR,78,187,2026-11-11,0,Active,IXC
+VT-SBI,ATR 72-600,ATR,78,264,2026-10-28,1,Active,BLR
+VT-SBJ,A320ceo,Airbus,180,548,2026-10-08,1,Active,AMD
+VT-SBK,A320ceo,Airbus,180,71,2026-12-06,0,Active,PNQ
+VT-SBL,ATR 72-600,ATR,78,335,2026-10-15,1,Active,DEL
+VT-SBM,737 MAX 8,Boeing,189,590,2026-10-02,2,In Maintenance,HYD
+VT-SBN,A320neo,Airbus,186,462,2026-10-18,2,In Maintenance,COK

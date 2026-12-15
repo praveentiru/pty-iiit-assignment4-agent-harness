@@ -1,0 +1,31 @@
+weather_id,airport_code,record_type,valid_time,temperature_c,humidity_pct,wind_speed_kmph,wind_direction,visibility_km,pressure_hpa,weather_condition,flying_conditions
+WX-001,DEL,Observation,2026-12-15T14:30:00+05:30,22,48,8,NW,2.5,1015,Haze,Caution
+WX-002,DEL,Forecast,2026-12-15T18:00:00+05:30,16,78,5,NW,0.8,1016,Dense fog,Restricted (low visibility procedures)
+WX-003,BOM,Observation,2026-12-15T14:30:00+05:30,31,55,14,W,5.0,1012,Haze,Normal
+WX-004,BOM,Forecast,2026-12-15T18:00:00+05:30,28,62,10,W,4.5,1013,Haze,Normal
+WX-005,BLR,Observation,2026-12-15T14:30:00+05:30,27,45,12,NE,8.0,1014,Partly cloudy,Normal
+WX-006,BLR,Forecast,2026-12-15T18:00:00+05:30,23,60,9,NE,8.0,1015,Clear,Normal
+WX-007,MAA,Observation,2026-12-15T14:30:00+05:30,29,70,16,NE,7.0,1011,Partly cloudy,Normal
+WX-008,MAA,Forecast,2026-12-15T18:00:00+05:30,27,80,22,NE,4.0,1010,Light rain,Normal
+WX-009,HYD,Observation,2026-12-15T14:30:00+05:30,28,35,10,E,8.0,1013,Clear,Normal
+WX-010,HYD,Forecast,2026-12-15T18:00:00+05:30,24,48,8,E,8.0,1014,Clear,Normal
+WX-011,CCU,Observation,2026-12-15T14:30:00+05:30,27,50,6,N,3.0,1014,Haze,Normal
+WX-012,CCU,Forecast,2026-12-15T18:00:00+05:30,22,72,4,N,1.8,1015,Mist,Caution
+WX-013,AMD,Observation,2026-12-15T14:30:00+05:30,29,28,9,NE,6.0,1013,Clear,Normal
+WX-014,AMD,Forecast,2026-12-15T18:00:00+05:30,25,38,7,NE,5.0,1014,Haze,Normal
+WX-015,PNQ,Observation,2026-12-15T14:30:00+05:30,28,30,8,W,8.0,1014,Clear,Normal
+WX-016,PNQ,Forecast,2026-12-15T18:00:00+05:30,23,42,6,W,8.0,1015,Clear,Normal
+WX-017,GOI,Observation,2026-12-15T14:30:00+05:30,32,60,14,W,8.0,1012,Partly cloudy,Normal
+WX-018,GOI,Forecast,2026-12-15T18:00:00+05:30,29,68,12,W,8.0,1013,Partly cloudy,Normal
+WX-019,COK,Observation,2026-12-15T14:30:00+05:30,31,72,12,NW,6.0,1011,Scattered clouds,Normal
+WX-020,COK,Forecast,2026-12-15T18:00:00+05:30,28,80,10,NW,5.0,1012,Scattered showers,Normal
+WX-021,JAI,Observation,2026-12-15T14:30:00+05:30,24,40,9,NW,3.0,1015,Haze,Normal
+WX-022,JAI,Forecast,2026-12-15T18:00:00+05:30,17,62,5,NW,1.5,1016,Mist,Caution
+WX-023,LKO,Observation,2026-12-15T14:30:00+05:30,21,65,5,NW,1.5,1015,Mist,Caution
+WX-024,LKO,Forecast,2026-12-15T18:00:00+05:30,14,88,3,NW,0.4,1016,Dense fog,Restricted (low visibility procedures)
+WX-025,GAU,Observation,2026-12-15T14:30:00+05:30,23,70,6,NE,3.0,1013,Mist,Normal
+WX-026,GAU,Forecast,2026-12-15T18:00:00+05:30,18,85,4,NE,2.0,1014,Mist,Caution
+WX-027,TRV,Observation,2026-12-15T14:30:00+05:30,31,68,12,W,8.0,1011,Partly cloudy,Normal
+WX-028,TRV,Forecast,2026-12-15T18:00:00+05:30,27,78,9,W,6.0,1012,Light rain,Normal
+WX-029,IXC,Observation,2026-12-15T14:30:00+05:30,20,55,6,NW,3.0,1016,Haze,Normal
+WX-030,IXC,Forecast,2026-12-15T18:00:00+05:30,11,90,3,NW,0.6,1017,Dense fog,Restricted (low visibility procedures)
