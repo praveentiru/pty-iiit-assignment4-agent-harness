@@ -13,6 +13,7 @@ def get_flight_status(flight_number:str):
     for flight in flight_db:
         if flight["flight_number"] == flight_number:
             flight_status = {
+                "valid": "true",
                 "status": flight["status"],
                 "departure_airport": flight["origin_airport_code"],
                 "destination_airport": flight["destination_airport_code"],
@@ -25,11 +26,48 @@ def get_flight_status(flight_number:str):
             }
             return flight_status
     return {
+        "valid": "false",
         "status": "bad_flight"
     }
 
 def search_passenger(name:str):
-    pass
+    passenger_db = local_db["passengers"]
+    passenger_tickets = []
+    for passenger in passenger_db:
+        if passenger["passenger_name"] == name:
+            passenger_details = {
+                "valid": "true",
+                "status": passenger["ticket_status"],
+                "ticket_reference": passenger["ticket_reference"],
+                "flight_id": passenger["flight_id"],
+                "seat": passenger["seat_number"],
+                "travel_class": passenger["travel_class"]
+            }
+            passenger_tickets.append(passenger_details)
+    if not passenger_tickets:
+        return {
+            "valid": "false",
+            "status": "no_passenger_with_name"
+        }
+    return passenger_tickets
+
+def get_ticket(ticket_reference:str):
+    passenger_db = local_db["passengers"]
+    for passenger in passenger_db:
+        if passenger["ticket_reference"] == ticket_reference:
+            ticket_details = {
+                "valid": "true",
+                "status": passenger["ticket_status"],
+                "passenger_name": passenger["passenger_name"],
+                "flight_id": passenger["flight_id"],
+                "seat": passenger["seat_number"],
+                "travel_class": passenger["travel_class"]
+            }
+            return ticket_details
+    return {
+        "valid": "false",
+        "status": "ticket_does_not_exist"
+    }
 
 def maintenance_history(aircraft_id:str):
     pass
