@@ -3,6 +3,7 @@
 from google import genai
 from google.genai import types
 import os
+import time
 from schemas import function_registry, flightops_tool
 
 client = None
@@ -14,6 +15,7 @@ Use only data provided by tools and nothing else."""
 config = types.GenerateContentConfig(
     tools=[flightops_tool]
 )
+MAX_STEPS = 10
 
 def init(session_client:genai.Client):
     global client 
@@ -26,33 +28,38 @@ def call_agent(user_query:str):
         contents=contents,
         config=config
     )
-    print(f'Number of function calls requested: {len(response.function_calls)}')
-    print('Function calls requested:')
-    if response.function_calls:
-        call = response.function_calls[0]
-        print(f'\tFunction call requested: {call.name}')
-        print(f'\t\tFunction call parameter: {call.args}')
-        fn = function_registry[call.name]
-        result = fn(**call.args)
-        print(f'Function response: {result}')
 
-        contents.append(response.candidates[0].content)
-        contents.append(
-            types.Content(
-                role="tool",
-                parts=[
-                    types.Part.from_function_response(
-                        name=call.name,
-                        response={"result": result}
-                    )
-                ]
+    for i in range(1, MAX_STEPS):
+        if response.function_calls:
+            print(f'Number of function calls requested: {len(response.function_calls)}')
+            print('Function calls requested:')
+            call = response.function_calls[0]
+            print(f'\tFunction call requested: {call.name}')
+            print(f'\t\tFunction call parameter: {call.args}')
+            fn = function_registry[call.name]
+            result = fn(**call.args)
+            print(f'Function response: {result}')
+
+            contents.append(response.candidates[0].content)
+            contents.append(
+                types.Content(
+                    role="tool",
+                    parts=[
+                        types.Part.from_function_response(
+                            name=call.name,
+                            response={"result": result}
+                        )
+                    ]
+                )
             )
-        )
 
-        final = client.models.generate_content(
-            model=model,
-            contents=contents,
-            config=config
-        )
+            response = client.models.generate_content(
+                model=model,
+                contents=contents,
+                config=config
+            )
+        else:
+            return response.text
+        time.sleep(10)        
 
-        return final.text
+    return f'Agent failed after {MAX_STEPS} tool calls'
