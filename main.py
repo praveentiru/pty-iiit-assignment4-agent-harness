@@ -7,7 +7,7 @@ from google import genai
 
 tools.init()
 
-# Part 3: Tool calling cycle with a single loop
+# Part 3 and 4: Tool calling cycle in a loop
 api_key = os.getenv("GEMINI_API_KEY")
 client = genai.Client(api_key=api_key)
 agent.init(session_client=client)
