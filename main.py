@@ -3,14 +3,21 @@ import os
 import tools
 import agent
 import planner
+import config
 from google import genai
 
 
+# Initialize environment
+config.init()
+
+# Initialize database
 tools.init()
+
+# Initialize AI client
 api_key = os.getenv("GEMINI_API_KEY")
 client = genai.Client(api_key=api_key)
 
-# Query from command line
+# Get user query from command line
 user_query = sys.stdin.readline().strip()
 
 # Part 5: Build a plan using model
