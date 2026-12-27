@@ -142,6 +142,11 @@ flightops_tool = types.Tool(
                            get_ticket_fn, search_passenger_fn]
 )
 
+def get_tool_list():
+    return [get_weather_fn, get_aircraft_flights_fn, maintenance_history_fn,
+            airport_flights_fn, find_available_gates_fn, get_flight_status_fn, 
+            get_ticket_fn, search_passenger_fn]
+
 # schemas_lib = [
 #     {
 #         "type": "function",

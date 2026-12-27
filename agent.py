@@ -7,7 +7,6 @@ import time
 from schemas import function_registry, flightops_tool
 
 client = None
-model = "gemini-3.1-flash-lite"
 system_prompt = """You are a flight ops engineer. 
 Use the tools provided to you to respond to user queries. 
 If appropriate tool is not available, then say so. 
@@ -15,31 +14,41 @@ Use only data provided by tools and nothing else."""
 config = types.GenerateContentConfig(
     tools=[flightops_tool]
 )
-MAX_STEPS = 10
 
 def init(session_client:genai.Client):
     global client 
     client = session_client
 
 def call_agent(user_query:str):
+    model = os.getenv("MODEL")
+    MAX_STEPS = int(os.getenv("MAX_STEPS"))
     contents: list[types.Content | str] = [system_prompt + user_query]
     response = client.models.generate_content(
         model=model,
         contents=contents,
         config=config
     )
+    function_traces = []
 
     for i in range(1, MAX_STEPS):
         if response.function_calls:
-            print(f'Number of function calls requested: {len(response.function_calls)}')
-            print('Function calls requested:')
+            # print(f'Number of function calls requested: {len(response.function_calls)}')
+            # print('Function calls requested:')
             call = response.function_calls[0]
-            print(f'\tFunction call requested: {call.name}')
-            print(f'\t\tFunction call parameter: {call.args}')
+            # print(f'\tFunction call requested: {call.name}')
+            # print(f'\t\tFunction call parameter: {call.args}')
             fn = function_registry[call.name]
             result = fn(**call.args)
-            print(f'Function response: {result}')
+            # print(f'Function response: {result}')
 
+            trace = {
+                "type": "tool_call",
+                "step": i,
+                "name": call.name,
+                "arguments": call.args,
+                "response": result
+            }
+            function_traces.append(trace)
             contents.append(response.candidates[0].content)
             contents.append(
                 types.Content(
@@ -59,7 +68,25 @@ def call_agent(user_query:str):
                 config=config
             )
         else:
-            return response.text
+            function_traces.append({
+                "type": "final_response",
+                "step": i,
+                "text": response.text,
+                "finish_reason": str(response.candidates[0].finish_reason)
+            })
+            return {
+                "final_response": response.text,
+                "traces": function_traces
+            }
         time.sleep(10)        
 
-    return f'Agent failed after {MAX_STEPS} tool calls'
+    function_traces.append({
+        "type": "final_response",
+        "step": MAX_STEPS,
+        "text": "",
+        "finish_reason": "MAX_STEPS exceeded"
+    })
+    return {
+        "final_response": f'Agent failed after {MAX_STEPS} tool calls',
+        "traces": function_traces
+    }
