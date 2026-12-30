@@ -22,6 +22,7 @@ def init(session_client:genai.Client):
 def call_agent(user_query:str):
     model = os.getenv("MODEL")
     MAX_STEPS = int(os.getenv("MAX_STEPS"))
+    token_count:int = 0
     contents: list[types.Content | str] = [system_prompt + user_query]
     response = client.models.generate_content(
         model=model,
@@ -37,6 +38,7 @@ def call_agent(user_query:str):
             call = response.function_calls[0]
             # print(f'\tFunction call requested: {call.name}')
             # print(f'\t\tFunction call parameter: {call.args}')
+            token_count += response.usage_metadata.total_token_count
             fn = function_registry[call.name]
             result = fn(**call.args)
             # print(f'Function response: {result}')
@@ -74,6 +76,7 @@ def call_agent(user_query:str):
                 "text": response.text,
                 "finish_reason": str(response.candidates[0].finish_reason)
             })
+            print(f'Total token usage: {token_count + response.usage_metadata.total_token_count}')
             return {
                 "final_response": response.text,
                 "traces": function_traces
@@ -86,6 +89,7 @@ def call_agent(user_query:str):
         "text": "",
         "finish_reason": "MAX_STEPS exceeded"
     })
+    print(f'Total token usage: {token_count + response.usage_metadata.total_token_count}')
     return {
         "final_response": f'Agent failed after {MAX_STEPS} tool calls',
         "traces": function_traces
