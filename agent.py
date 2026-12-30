@@ -5,6 +5,7 @@ from google.genai import types
 import os
 import time
 from schemas import function_registry, flightops_tool
+import toon_format
 
 client = None
 system_prompt = """You are a flight ops engineer. 
@@ -42,6 +43,8 @@ def call_agent(user_query:str):
             fn = function_registry[call.name]
             result = fn(**call.args)
             # print(f'Function response: {result}')
+            # Translate to toon
+            toon_result = toon_format.dumps(result)
 
             trace = {
                 "type": "tool_call",
@@ -58,7 +61,7 @@ def call_agent(user_query:str):
                     parts=[
                         types.Part.from_function_response(
                             name=call.name,
-                            response={"result": result}
+                            response={"result": toon_result}
                         )
                     ]
                 )
